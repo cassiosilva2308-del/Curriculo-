@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 5 - Cassio Expedito Silva Pena</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        input[type="password"] {
+            width: 100%; padding: 10px; margin-top: 5px;
+            background-color: #21262d; border: 1px solid #30363d;
+            border-radius: 6px; color: #c9d1d9; font-family: inherit; box-sizing: border-box;
+        }
+        .erro { color: #f85149; font-size: 14px; margin: 4px 0 0 0; }
+        .sucesso { color: #3fb950; font-weight: bold; }
+        .campo-invalido { border: 2px solid #f85149 !important; }
+    </style>
+</head>
+<body>
+
+    <div class="curriculo">
+
+        <nav>
+            <p>
+                <a href="index.html">&larr; Voltar ao currículo</a> |
+                <a href="exercicio1.html">Ex. 1</a> |
+                <a href="exercicio2.html">Ex. 2</a> |
+                <a href="exercicio3.html">Ex. 3</a> |
+                <a href="exercicio4.html">Ex. 4</a> |
+                <a href="exercicio5.html">Ex. 5</a>
+            </p>
+        </nav>
+
+        <header>
+            <h1>Exercício 5</h1>
+            <p>Formulário de login com validação em JavaScript.</p>
+        </header>
+
+        <hr>
+
+        <main>
+            <section>
+                <h2>Login</h2>
+                <form id="form-login" novalidate>
+                    <p>
+                        <label for="email">E-mail:</label>
+                        <input type="text" id="email" name="email">
+                    </p>
+                    <p>
+                        <label for="senha">Senha:</label>
+                        <input type="password" id="senha" name="senha">
+                    </p>
+                    <p>
+                        <button type="submit">Entrar</button>
+                    </p>
+                    <p id="resultado-login"></p>
+                </form>
+            </section>
+        </main>
+
+        <hr>
+
+        <footer>
+            <p>
+                <a href="index.html">&larr; Voltar ao currículo</a><br>
+                <small>&copy; 2026 Cassio Expedito Silva Pena.</small>
+            </p>
+        </footer>
+
+    </div>
+
+    <script>
+        var formLogin = document.getElementById("form-login");
+        var resultadoLogin = document.getElementById("resultado-login");
+
+        function limparErros() {
+            var erros = formLogin.querySelectorAll(".erro");
+            for (var i = 0; i < erros.length; i++) {
+                erros[i].remove();
+            }
+
+            var campos = formLogin.querySelectorAll("input");
+            for (var j = 0; j < campos.length; j++) {
+                campos[j].classList.remove("campo-invalido");
+            }
+
+            resultadoLogin.textContent = "";
+            resultadoLogin.className = "";
+        }
+
+        function validarCampo(campo, nome) {
+            if (campo.value.trim() !== "") {
+                return true;
+            }
+
+            campo.classList.add("campo-invalido");
+
+            var mensagem = document.createElement("p");
+            mensagem.className = "erro";
+            mensagem.textContent = "O campo " + nome + " deve ser preenchido.";
+            campo.insertAdjacentElement("afterend", mensagem);
+
+            return false;
+        }
+
+        formLogin.addEventListener("submit", function (evento) {
+            evento.preventDefault();
+            limparErros();
+
+            var emailOk = validarCampo(document.getElementById("email"), "E-mail");
+            var senhaOk = validarCampo(document.getElementById("senha"), "Senha");
+
+            if (emailOk && senhaOk) {
+                resultadoLogin.textContent = "Campos preenchidos com sucesso!";
+                resultadoLogin.className = "sucesso";
+            }
+        });
+    </script>
+</body>
+</html>

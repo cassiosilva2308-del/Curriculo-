@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 2 - Cassio Expedito Silva Pena</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+    <div class="curriculo">
+
+        <nav>
+            <p>
+                <a href="index.html">&larr; Voltar ao currículo</a> |
+                <a href="exercicio1.html">Ex. 1</a> |
+                <a href="exercicio2.html">Ex. 2</a> |
+                <a href="exercicio3.html">Ex. 3</a> |
+                <a href="exercicio4.html">Ex. 4</a> |
+                <a href="exercicio5.html">Ex. 5</a>
+            </p>
+        </nav>
+
+        <header>
+            <h1>Exercício 2</h1>
+            <p>Soma de vários números usando um array.</p>
+        </header>
+
+        <hr>
+
+        <main>
+            <section>
+                <h2>Somar vários números</h2>
+                <p>Digite um número de cada vez. Digite <kbd>s</kbd> para parar. Os valores ficam guardados em um array.</p>
+                <button type="button" id="btn-ex2">Somar vários números</button>
+            </section>
+        </main>
+
+        <hr>
+
+        <footer>
+            <p>
+                <a href="index.html">&larr; Voltar ao currículo</a><br>
+                <small>&copy; 2026 Cassio Expedito Silva Pena.</small>
+            </p>
+        </footer>
+
+    </div>
+
+    <script>
+        document.getElementById("btn-ex2").addEventListener("click", function () {
+            var numeros = [];
+
+            while (true) {
+                var entrada = window.prompt("Digite um número (ou 's' para parar):");
+
+                if (entrada === null || entrada.trim().toLowerCase() === "s") {
+                    break;
+                }
+
+                var valor = parseInt(entrada);
+                if (isNaN(valor)) {
+                    window.alert("Valor inválido. Digite um número ou 's' para parar.");
+                    continue;
+                }
+
+                numeros.push(valor);
+            }
+
+            var soma = 0;
+            for (var i = 0; i < numeros.length; i++) {
+                soma += numeros[i];
+            }
+
+            window.alert("Números informados: [" + numeros.join(", ") + "]\nSoma total: " + soma);
+        });
+    </script>
+</body>
+</html>

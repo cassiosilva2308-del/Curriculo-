@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 3 - Cassio Expedito Silva Pena</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+    <div class="curriculo">
+
+        <nav>
+            <p>
+                <a href="index.html">&larr; Voltar ao currículo</a> |
+                <a href="exercicio1.html">Ex. 1</a> |
+                <a href="exercicio2.html">Ex. 2</a> |
+                <a href="exercicio3.html">Ex. 3</a> |
+                <a href="exercicio4.html">Ex. 4</a> |
+                <a href="exercicio5.html">Ex. 5</a>
+            </p>
+        </nav>
+
+        <header>
+            <h1>Exercício 3</h1>
+            <p>Botões que alteram o título e a cor do fundo da página.</p>
+        </header>
+
+        <hr>
+
+        <main>
+            <section>
+                <h2>Título e cor de fundo</h2>
+                <h1 id="titulo-ex3">Meu título</h1>
+                <button type="button" id="btn-titulo">Altera título</button>
+                <button type="button" id="btn-fundo">Alterar cor do fundo</button>
+            </section>
+        </main>
+
+        <hr>
+
+        <footer>
+            <p>
+                <a href="index.html">&larr; Voltar ao currículo</a><br>
+                <small>&copy; 2026 Cassio Expedito Silva Pena.</small>
+            </p>
+        </footer>
+
+    </div>
+
+    <script>
+        var titulos = ["Meu título", "Título alterado!", "JavaScript é legal", "Olá, DOM!"];
+        var indiceTitulo = 0;
+
+        document.getElementById("btn-titulo").addEventListener("click", function () {
+            indiceTitulo = (indiceTitulo + 1) % titulos.length;
+            document.getElementById("titulo-ex3").textContent = titulos[indiceTitulo];
+        });
+
+        document.getElementById("btn-fundo").addEventListener("click", function () {
+            var tom = Math.floor(Math.random() * 360);
+            document.body.style.backgroundColor = "hsl(" + tom + ", 45%, 18%)";
+        });
+    </script>
+</body>
+</html>
